@@ -17,7 +17,7 @@
   },
   "lockFileMaintenance": {
     "enabled": true,
-    "automerge": true,
+    "automerge": false,
     "schedule": [
       "* 0-5 * * 1"
     ]
@@ -52,14 +52,11 @@
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
-      "description": "Renovate cannot hold back crates inside cargo update, so Cargo lock maintenance would pull versions minutes old. It opens PRs without merging them until Cargo's own min-publish-age (stable in Rust 1.100, 2026-11-12) is set in each repo's .cargo/config.toml. npm gets --before from Renovate; pnpm and uv repos set the cooldown in their own config.",
-      "matchManagers": [
-        "cargo"
-      ],
+      "description": "A lock file refresh has no release date, and since Renovate 42 an update without one never passes the cooldown: its renovate/stability-days check stayed pending forever. Renovate cannot hold back versions inside a lock refresh anyway; the package manager does where it can (Cargo's registry.global-min-publish-age, uv's exclude-newer, pnpm's minimumReleaseAge, each in the repo's own config). So no stability check here, and no automerge (lockFileMaintenance.automerge above): these PRs wait for a person.",
       "matchUpdateTypes": [
         "lockFileMaintenance"
       ],
-      "automerge": false
+      "minimumReleaseAge": null
     },
     {
       "description": "Our own images, actions and packages skip the cooldown: we publish them, and what goes into them already passed it in their own repos.",
