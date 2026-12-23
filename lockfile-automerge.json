@@ -1,0 +1,7 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Opt-in, after the main preset: lock file maintenance merges itself once the PR's checks pass. For a repo whose package managers hold back fresh releases themselves (README.md); without that, leave it out and merge these PRs by hand.",
+  "lockFileMaintenance": {
+    "automerge": true
+  }
+}
